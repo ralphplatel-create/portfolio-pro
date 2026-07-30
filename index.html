@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Métadonnées SEO -->
+    <title>Portfolio Pro — Équipe de Développeurs Full Stack</title>
+    <meta name="description" content="Portfolio professionnel de notre équipe de développeurs Full Stack. React, Node.js, Express, Tailwind CSS." />
+    <meta name="theme-color" content="#0a0a0f" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Portfolio Pro — Équipe de Développeurs" />
+    <meta property="og:description" content="Découvrez notre équipe et nos réalisations en développement web moderne." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-pro.com" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Tailwind CSS avec configuration personnalisée -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'neon-blue': '#00d4ff',
+              'neon-purple': '#7c3aed',
+              'neon-cyan': '#06b6d4',
+              'dark-bg': '#0a0a0f',
+              'glass': 'rgba(255,255,255,0.05)',
+            },
+            fontFamily: {
+              'orbitron': ['Orbitron', 'sans-serif'],
+              'inter': ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'gradient': 'gradient 15s ease infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'spin-slow': 'spin 20s linear infinite',
+            },
+            keyframes: {
+              gradient: {
+                '0%, 100%': { 'background-position': '0% 50%' },
+                '50%': { 'background-position': '100% 50%' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Styles personnalisés -->
+    <style>
+      /* Reset et styles de base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #0a0a0f;
+        color: #ffffff;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* ============================================
+         CORRECTION : Hiérarchie des z-index
+         ============================================ */
+      
+      /* 1. Arrière-plan - au niveau le plus bas */
+      .bg-gradient-animated {
+        background: linear-gradient(-45deg, #0a0a0f, #1a1a2e, #16213e, #0a0a0f);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+      }
+
+      /* 2. Grille - juste au-dessus du fond */
+      .grid-lines {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        opacity: 0.03;
+        background-image: 
+          linear-gradient(rgba(0, 212, 255, 0.3) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 212, 255, 0.3) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+      }
+
+      /* 3. Particules - au-dessus de la grille */
+      .particles-3d {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        background: rgba(0, 212, 255, 0.1);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 50%;
+        animation: float-particle 20s infinite linear;
+        filter: blur(1px);
+      }
+
+      .particle:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: -10%;
+        left: -5%;
+        animation-duration: 25s;
+        animation-delay: 0s;
+      }
+
+      .particle:nth-child(2) {
+        width: 200px;
+        height: 200px;
+        bottom: -5%;
+        right: -5%;
+        animation-duration: 20s;
+        animation-delay: -5s;
+        border-color: rgba(124, 58, 237, 0.2);
+        background: rgba(124, 58, 237, 0.05);
+      }
+
+      .particle:nth-child(3) {
+        width: 150px;
+        height: 150px;
+        top: 40%;
+        left: 50%;
+        animation-duration: 18s;
+        animation-delay: -10s;
+        border-color: rgba(6, 182, 212, 0.2);
+        background: rgba(6, 182, 212, 0.05);
+      }
+
+      .particle:nth-child(4) {
+        width: 100px;
+        height: 100px;
+        top: 70%;
+        left: 10%;
+        animation-duration: 22s;
+        animation-delay: -3s;
+        border-radius: 30% 70% 50% 50%;
+      }
+
+      .particle:nth-child(5) {
+        width: 250px;
+        height: 250px;
+        bottom: 20%;
+        left: 30%;
+        animation-duration: 28s;
+        animation-delay: -8s;
+        border-radius: 50% 50% 30% 70%;
+        border-color: rgba(0, 212, 255, 0.1);
+      }
+
+      @keyframes float-particle {
+        0% {
+          transform: translate(0, 0) rotate(0deg) scale(1);
+        }
+        25% {
+          transform: translate(50px, -100px) rotate(90deg) scale(1.1);
+        }
+        50% {
+          transform: translate(100px, 50px) rotate(180deg) scale(0.9);
+        }
+        75% {
+          transform: translate(-50px, 150px) rotate(270deg) scale(1.2);
+        }
+        100% {
+          transform: translate(0, 0) rotate(360deg) scale(1);
+        }
+      }
+
+      /* 4. Contenu React - AU-DESSUS de tout */
+      #root {
+        position: relative;
+        z-index: 10;
+        min-height: 100vh;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Effet de glassmorphism pour les conteneurs */
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Texte avec effet néon */
+      .neon-text {
+        color: #00d4ff;
+        text-shadow: 
+          0 0 10px rgba(0, 212, 255, 0.5),
+          0 0 20px rgba(0, 212, 255, 0.3),
+          0 0 40px rgba(0, 212, 255, 0.1);
+      }
+
+      .neon-text-purple {
+        color: #7c3aed;
+        text-shadow: 
+          0 0 10px rgba(124, 58, 237, 0.5),
+          0 0 20px rgba(124, 58, 237, 0.3),
+          0 0 40px rgba(124, 58, 237, 0.1);
+      }
+
+      /* Curseur personnalisé - TOUJOURS au-dessus */
+      .custom-cursor {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #00d4ff;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: all 0.1s ease;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      }
+
+      .custom-cursor-dot {
+        width: 4px;
+        height: 4px;
+        background: #00d4ff;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+      }
+
+      /* Animation de chargement - TOUJOURS au-dessus */
+      .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0a0a0f;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+      }
+
+      .loader-hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader-spinner {
+        width: 60px;
+        height: 60px;
+        border: 3px solid rgba(0, 212, 255, 0.1);
+        border-top: 3px solid #00d4ff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Scrollbar personnalisée */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #0a0a0f;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #00d4ff, #7c3aed);
+        border-radius: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #7c3aed, #00d4ff);
+      }
+
+      /* Animation d'entrée */
+      .fade-in {
+        animation: fadeIn 1s ease-out forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Effet de texte 3D */
+      .text-3d {
+        transform: perspective(500px) rotateX(5deg);
+        text-shadow: 
+          0 1px 0 #00d4ff,
+          0 2px 0 #00c4ef,
+          0 3px 0 #00b4df,
+          0 4px 0 #00a4cf,
+          0 5px 0 #0094bf,
+          0 6px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Media queries pour le responsive */
+      @media (max-width: 768px) {
+        .particles-3d {
+          display: none;
+        }
+        .custom-cursor,
+        .custom-cursor-dot {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+      <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Curseur personnalisé -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+
+    <!-- Fond animé - z-index: 0 -->
+    <div class="bg-gradient-animated"></div>
+
+    <!-- Grille futuriste - z-index: 1 -->
+    <div class="grid-lines"></div>
+
+    <!-- Particules 3D - z-index: 2 -->
+    <div class="particles-3d">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <!-- Point d'entrée React - z-index: 10 -->
+    <div id="root" class="fade-in"></div>
+
+    <!-- Script pour le curseur personnalisé -->
+    <script>
+      // Curseur personnalisé
+      const cursor = document.getElementById('cursor');
+      const cursorDot = document.getElementById('cursor-dot');
+
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        cursorDot.style.left = e.clientX + 'px';
+        cursorDot.style.top = e.clientY + 'px';
+      });
+
+      // Réduire le curseur sur les liens
+      document.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.width = '30px';
+          cursor.style.height = '30px';
+          cursor.style.borderColor = '#7c3aed';
+          cursor.style.boxShadow = '0 0 30px rgba(124, 58, 237, 0.5)';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.width = '20px';
+          cursor.style.height = '20px';
+          cursor.style.borderColor = '#00d4ff';
+          cursor.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.3)';
+        });
+      });
+
+      // Masquer le loader
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.getElementById('loader').classList.add('loader-hidden');
+        }, 500);
+      });
+
+      // Détection du mode sombre
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+      }
+
+      // Observer pour les changements de thème
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (e.matches) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      });
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

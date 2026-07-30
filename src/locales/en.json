@@ -1,0 +1,44 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "hero": {
+    "title": "Hello, I'm",
+    "subtitle": "Full Stack Developer",
+    "description": "Passionate about creating innovative web experiences",
+    "cta": "View my projects",
+    "cta2": "Contact me"
+  },
+  "about": {
+    "title": "About me",
+    "description": "Full Stack Developer with a passion for modern technologies"
+  },
+  "projects": {
+    "title": "My projects",
+    "viewProject": "View project",
+    "technologies": "Technologies used"
+  },
+  "skills": {
+    "title": "Skills",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "tools": "Tools"
+  },
+  "contact": {
+    "title": "Contact me",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "success": "Message sent successfully!"
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "madeWith": "Made with"
+  }
+}

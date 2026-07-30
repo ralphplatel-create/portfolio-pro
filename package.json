@@ -1,0 +1,49 @@
+{
+  "name": "portfolio-professionnel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "client": "cd client && npm run dev",
+    "server": "nodemon server/server.cjs",
+    "dev:all": "concurrently \"npm run client\" \"npm run server\"",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "build": "vite build",
+    "build:client": "cd client && npm run build",
+    "start": "node server/server.cjs",
+    "start:prod": "NODE_ENV=production node server/server.cjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "framer-motion": "^12.43.0",
+    "i18next": "^26.3.6",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-helmet-async": "^3.0.0",
+    "react-i18next": "^17.0.11",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.18.2",
+    "web-vitals": "^6.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "concurrently": "^9.1.2",
+    "eslint": "^10.6.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "nodemon": "^3.1.9",
+    "vite": "^8.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

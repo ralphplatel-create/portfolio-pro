@@ -1,0 +1,44 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "hero": {
+    "title": "Bonjour, je suis",
+    "subtitle": "Développeur Full Stack",
+    "description": "Passionné par la création d'expériences web innovantes",
+    "cta": "Voir mes projets",
+    "cta2": "Me contacter"
+  },
+  "about": {
+    "title": "À propos de moi",
+    "description": "Développeur Full Stack avec une passion pour les technologies modernes"
+  },
+  "projects": {
+    "title": "Mes projets",
+    "viewProject": "Voir le projet",
+    "technologies": "Technologies utilisées"
+  },
+  "skills": {
+    "title": "Compétences",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "tools": "Outils"
+  },
+  "contact": {
+    "title": "Me contacter",
+    "name": "Nom",
+    "email": "Email",
+    "message": "Message",
+    "send": "Envoyer",
+    "success": "Message envoyé avec succès !"
+  },
+  "footer": {
+    "rights": "Tous droits réservés",
+    "madeWith": "Fait avec"
+  }
+}
